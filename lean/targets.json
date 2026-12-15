@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-065414-9598-ArbitrarilyManyCoveringSystemsWithDisjointModulusSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1829a9c84b809ecfe9a5c12d1e9eca3718195327c22450376cb0033c7b39d608",
+      "source": {
+        "revision": "84389868178823bfe59fc2f458f24bd126e50a65",
+        "path": "README.md",
+        "sha256": "1117e2a1bcd4664992ec595b849dd44828fe384fa51cc1518e75f12da0c71d55",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 2, printed p. 95 (PDF p. 7), paragraph beginning “Some more extremal problems”, sentence on divergence. Section 2 begins on printed p. 94 with display (1).",
+        "prior_credit": "Bob Hough proved a universal upper bound on the least modulus of a distinct covering system in Theorem 1 of his 2015 paper. In Erdős’s family every member has a different least modulus, so Hough’s bound refutes the divergence of the maximum family size."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer cutoff $x$, let $j_x$ be the maximum size of a family of covering systems in which every modulus is less than $x$ and all moduli used by the family are distinct. Does $j_x\\to\\infty$ as $x\\to\\infty$? Equivalently, for every $J\\in\\mathbb{N}$, is there a cutoff $x\\in\\mathbb{N}$ and a family of $J$ such systems?",
+          "title": "Erdős’s unboundedness question for covering systems with pairwise disjoint modulus sets",
+          "value": "The statement makes explicit that a modulus cannot be reused by another system in the family. Formalizing this restriction connects the question to the Erdős minimum modulus problem and makes Hough’s disproof applicable."
+        },
+        "zh": {
+          "statement": "给定整数上限 $x$，记 $j_x$ 为一个覆盖系族可包含的最大系统数，其中所有模数都小于 $x$，且整个族中出现的模数两两互异。问 $x\\to\\infty$ 时是否有 $j_x\\to\\infty$？等价地，对每个 $J\\in\\mathbb{N}$，是否存在上限 $x\\in\\mathbb{N}$ 和一个由 $J$ 个这样的覆盖系组成的族？",
+          "title": "Erdős 关于模数集两两不交的覆盖系最大族大小的无界性问题",
+          "value": "这一定式明确同一个模数只能由族中的一个覆盖系使用。形式化这一条件，可把原刊子问与 Erdős 最小模数问题联系起来，并将 Hough 的书面结论用于严格否证。"
+        }
+      }
+    }
+  }
 }
