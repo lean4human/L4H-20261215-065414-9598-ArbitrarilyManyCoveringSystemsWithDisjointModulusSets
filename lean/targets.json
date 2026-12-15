@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1829a9c84b809ecfe9a5c12d1e9eca3718195327c22450376cb0033c7b39d608",
-      "source": {
-        "revision": "2e571ed8b18094622cfd31b77092f2197aea7455",
-        "path": "README.md",
-        "sha256": "a4ae83c8bef479da544a6b046d319f39414136f2c6796c2dd7688ee777635122",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 2, printed p. 95 (PDF p. 7), paragraph beginning “Some more extremal problems”, sentence on divergence. Section 2 begins on printed p. 94 with display (1).",
-        "prior_credit": "Bob Hough proved a universal upper bound on the least modulus of a distinct covering system in Theorem 1 of his 2015 paper. In Erdős’s family every member has a different least modulus, so Hough’s bound refutes the divergence of the maximum family size."
-      },
       "reading": {
         "en": {
           "statement": "For an integer cutoff $x$, let $j_x$ be the maximum size of a family of covering systems in which every modulus is less than $x$ and all moduli used by the family are distinct. Does $j_x\\to\\infty$ as $x\\to\\infty$? Equivalently, for every $J\\in\\mathbb{N}$, is there a cutoff $x\\in\\mathbb{N}$ and a family of $J$ such systems?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于模数集两两不交的覆盖系最大族大小的无界性问题",
           "value": "这一定式明确同一个模数只能由族中的一个覆盖系使用。形式化这一条件，可把原刊子问与 Erdős 最小模数问题联系起来，并将 Hough 的书面结论用于严格否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "J=0 由空族实现。若 J>0，则每个系统的覆盖条件对 z=0 实例化后提供一个 r，迫使 k i>0。x≤2 时无满足 1<n<x 的模数，故只允许空族。",
+        "correspondence": {
+          "conclusion": "冻结声明取原问的肯定方向。每个自然数 J 都应有同一个自然数截点 x 和恰含 J 个系统的族。Hough 定理 1 证明每个系统的最小模数至多 10^16，故该全称声明的否定有书面论证。",
+          "correspondence": "对给定截点，有空族作为零下界，族的大小受可用模数个数限制，因此 j_x 存在。增大截点保留原族，从一个足够大的族取子族可得到恰好 J 个系统。故逐个 J 可实现等价于 j_x 趋于无穷。",
+          "definitions": "第 94 页式 (1) 与第 95 页开头定义有限个同余类的覆盖。第 95 页极值段要求全族的模数两两互异且皆小于严格截点 x。每个覆盖系允许某个整数同时落入多个同余类。",
+          "hypotheses": "每个系统有有限且非空的模数列和同样多的整数剩余代表。模数为大于 1 的自然数，按严格升序排列。每个系统分别覆盖全体整数。跨系统中的任意两个模数均不同。",
+          "reviewer": "site-review-eLQiOOYfkkR8YUu25pyjfnz6VpRLv_sH_V-JInrVV7Y",
+          "scope": "范围固定为第 95 页的发散子问，并结合第 96 页的等价重述。逐点确定或估计 j_x 的上位问题，以及现代第 1188 题对最小覆盖系数 F(x) 的估计，各有独立的验收条件。",
+          "source_statement": "Erdős 1980 第 95 页的原句为“We do not even know that j_x tends to infinity with x since this would imply that there is a covering system for which n_1 is arbitrarily large.” 第 96 页以“or what is the same”明确重述了等价关系。"
+        },
+        "dependencies": "冻结命题直接用 Mathlib 提供的整数整除、自然数和 Fin。Hough 后续书面定理用于否证方向与归功。来源审核依据固定字节做静态对应，Lean 形式验收归题仓 CI。",
+        "domains": "Lean 用自然数 J、x 及模数和长度，整数代表 a 及被覆盖的整数 z。Fin J 与双语题面的 1 至 J 只相差一次重新编号。正向无穷允许共同截点取自然数。",
+        "evidence": {
+          "audit_sha256": "88f51f4b51fe5664143231c9a56bf7ef5d47ae38a8b76015cd8506b01a76d222",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96edf2766626e262a836d1b50dacfe6919713065c2ca51132c4032a4b03b1548"
+        },
+        "nonvacuity": "同一个系统的模数可视为有限集并排序，依赖类型 Fin (k i) 允许系统长度各异。不同系统共享某个模数会违反跨系统约束。正文的显式非空要求已经由全整数覆盖蕴含。",
+        "preparer": "site-publication-2e571ed8b18094622cfd31b77092f2197aea7455",
+        "reviewer": "site-review-eLQiOOYfkkR8YUu25pyjfnz6VpRLv_sH_V-JInrVV7Y",
+        "source_sha256": "a4ae83c8bef479da544a6b046d319f39414136f2c6796c2dd7688ee777635122",
+        "target_digest": "1829a9c84b809ecfe9a5c12d1e9eca3718195327c22450376cb0033c7b39d608"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 2, printed p. 95 (PDF p. 7), paragraph beginning “Some more extremal problems”, sentence on divergence. Section 2 begins on printed p. 94 with display (1).",
+        "path": "README.md",
+        "prior_credit": "Bob Hough proved a universal upper bound on the least modulus of a distinct covering system in Theorem 1 of his 2015 paper. In Erdős’s family every member has a different least modulus, so Hough’s bound refutes the divergence of the maximum family size.",
+        "revision": "2e571ed8b18094622cfd31b77092f2197aea7455",
+        "sha256": "a4ae83c8bef479da544a6b046d319f39414136f2c6796c2dd7688ee777635122"
+      },
+      "state": "ready",
+      "target_digest": "1829a9c84b809ecfe9a5c12d1e9eca3718195327c22450376cb0033c7b39d608"
     }
   }
 }
